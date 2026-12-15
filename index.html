@@ -17,20 +17,22 @@
       height: 100%;
     }
   </style>
-  <script src="https://unpkg.com"></script>
 </head>
 <body>
   <div id="container"></div>
   <script>
     window.RufflePlayer = window.RufflePlayer || {};
-    window.addEventListener("load", () => {
+    const s = document.createElement("script");
+    s.src = "https://unpkg.com" + "/@ruffle-rs/ruffle";
+    s.onload = () => {
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
       player.style.width = "100%";
       player.style.height = "100%";
       document.getElementById("container").appendChild(player);
       player.load("papashotdoggeria.swf");
-    });
+    };
+    document.head.appendChild(s);
   </script>
 </body>
 </html>
